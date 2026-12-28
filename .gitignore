@@ -28,3 +28,9 @@
 # Test coverage
 coverage.out
 coverage.html
+
+# Terraform (tfvars and state hold tokens)
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/

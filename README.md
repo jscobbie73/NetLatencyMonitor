@@ -1,7 +1,8 @@
 # NetLatencyMonitor
 
-Ping-matrix / TCP-latency monitoring & reporting tool. See spec v1.3 for the
-full design; this README tracks what's been built so far.
+Measures TCP latency between your sites and shows it as a live ping matrix. Go agents probe each other on a schedule and report to a central controller with a web UI, a REST API and Prometheus metrics.
+
+If the controller goes down, agents store results locally and send them when it's back. Terraform for AWS and Hetzner is in `deploy/`.
 
 ## Status
 
@@ -26,7 +27,7 @@ make lint       # requires golangci-lint v2
 make templ      # regenerate *_templ.go from *.templ sources (requires Go)
 ```
 
-Requires Go 1.22+.
+Requires Go 1.23+.
 
 ## Run locally (dev)
 
@@ -168,7 +169,7 @@ scripts/deploy.sh     # builds, uploads, registers nodes, starts services
 
 ```
 cd deploy/terraform
-cp terraform.tfvars.example terraform.tfvars   # fill in hcloud_token etc.
+echo 'hcloud_token = "<your-token>"' > terraform.tfvars   # other settings: variables.tf
 terraform init && terraform apply
 ```
 
