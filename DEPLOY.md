@@ -44,7 +44,7 @@ use AWS-native equivalents.
 
 | Tool | Version | Install |
 |------|---------|---------|
-| Go | 1.22+ | https://go.dev/dl |
+| Go | 1.23+ | https://go.dev/dl |
 | Terraform | 1.5+ | https://developer.hashicorp.com/terraform/install |
 | AWS CLI | 2.x | https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html |
 | jq | 1.6+ | `apt install jq` / `brew install jq` |
